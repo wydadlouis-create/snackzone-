@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnackZone - Tacos, Pizza & Jus Frais</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #2e7d32; --green-light: #66bb6a;
+    --yellow: #f9a825; --red: #c62828;
+    --orange: #e65100; --dark: #1a1a1a;
+  }
+  body { font-family: 'Poppins', sans-serif; background: var(--dark); color: white; overflow-x: hidden; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(26,26,26,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .logo { font-size: 1.6rem; font-weight: 900; color: var(--yellow); letter-spacing: -1px; }
+  .logo span { color: #66bb6a; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul li a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+  nav ul li a:hover { color: var(--yellow); }
+  .btn-nav { background: var(--green) !important; color: white !important; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 600 !important; }
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 6rem 2rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 20% 40%, rgba(46,125,50,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 60% at 80% 60%, rgba(198,40,40,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 20%, rgba(249,168,37,0.2) 0%, transparent 60%);
+    animation: bgPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse { from { opacity: 0.7; } to { opacity: 1; } }
+  .hero-badge {
+    display: inline-block; background: rgba(249,168,37,0.15);
+    border: 1px solid rgba(249,168,37,0.4); color: var(--yellow);
+    font-size: 0.8rem; font-weight: 600; padding: 0.4rem 1.2rem;
+    border-radius: 50px; margin-bottom: 1.5rem; letter-spacing: 1px;
+    text-transform: uppercase; position: relative; animation: fadeDown 0.8s ease both;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.05; position: relative; animation: fadeUp 0.9s ease both 0.2s; }
+  .hero h1 .green { color: #66bb6a; }
+  .hero h1 .yellow { color: var(--yellow); }
+  .hero h1 .red { color: #ef9a9a; }
+  .hero p { max-width: 520px; color: rgba(255,255,255,0.65); font-size: 1.05rem; line-height: 1.7; margin: 1.5rem auto 2.5rem; position: relative; animation: fadeUp 0.9s ease both 0.4s; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; animation: fadeUp 0.9s ease both 0.6s; }
+  .btn-primary { background: linear-gradient(135deg, var(--green), #66bb6a); color: white; padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; box-shadow: 0 4px 20px rgba(46,125,50,0.5); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(102,187,106,0.5); }
+  .btn-secondary { background: rgba(255,255,255,0.07); color: white; padding: 0.85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: background 0.25s, transform 0.25s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+  .float-item { position: absolute; font-size: 3rem; animation: floatAround 8s ease-in-out infinite; pointer-events: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+  .fi-1 { top: 15%; left: 8%; animation-delay: 0s; font-size: 3.5rem; }
+  .fi-2 { top: 20%; right: 10%; animation-delay: 1.5s; font-size: 2.8rem; }
+  .fi-3 { bottom: 20%; left: 12%; animation-delay: 3s; font-size: 3rem; }
+  .fi-4 { bottom: 25%; right: 8%; animation-delay: 4.5s; font-size: 2.5rem; }
+  .fi-5 { top: 45%; left: 3%; animation-delay: 2s; font-size: 2.2rem; }
+  .fi-6 { top: 50%; right: 4%; animation-delay: 3.5s; font-size: 2.2rem; }
+  @keyframes floatAround { 0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); } 33% { transform: translateY(-22px) rotate(5deg) scale(1.07); } 66% { transform: translateY(-12px) rotate(-3deg) scale(1.03); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  .stats-bar { background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.5rem 2rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--yellow); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #66bb6a; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.15; margin-bottom: 0.75rem; }
+  .section-sub { color: rgba(255,255,255,0.5); font-size: 1rem; margin-bottom: 3rem; }
+  .menu-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .tab-btn { padding: 0.55rem 1.4rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: rgba(255,255,255,0.55); font-family: 'Poppins', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+  .tab-btn.active, .tab-btn:hover { background: var(--green); border-color: var(--green); color: white; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+  .menu-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 1.5rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; cursor: pointer; position: relative; overflow: hidden; }
+  .menu-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .menu-card::before { content: ''; position: absolute; inset: 0; border-radius: 20px; opacity: 0; transition: opacity 0.3s; }
+  .menu-card:hover::before { opacity: 1; }
+  .card-green::before { background: radial-gradient(circle at 50% 0%, rgba(46,125,50,0.15), transparent 70%); }
+  .card-red::before { background: radial-gradient(circle at 50% 0%, rgba(198,40,40,0.15), transparent 70%); }
+  .card-yellow::before { background: radial-gradient(circle at 50% 0%, rgba(249,168,37,0.15), transparent 70%); }
+  .card-emoji { font-size: 3.5rem; margin-bottom: 1rem; display: block; animation: floatSmall 4s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); }
+  @keyframes floatSmall { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .card-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 50px; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-new { background: rgba(249,168,37,0.2); color: var(--yellow); border: 1px solid rgba(249,168,37,0.3); }
+  .badge-hot { background: rgba(198,40,40,0.2); color: #ef9a9a; border: 1px solid rgba(198,40,40,0.3); }
+  .badge-fresh { background: rgba(46,125,50,0.2); color: #66bb6a; border: 1px solid rgba(46,125,50,0.3); }
+  .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .card-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.5; margin-bottom: 1rem; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .card-price { font-size: 1.2rem; font-weight: 900; color: var(--yellow); }
+  .card-price span { font-size: 0.75rem; color: rgba(255,255,255,0.4); font-weight: 400; }
+  .btn-add { width: 36px; height: 36px; border-radius: 50%; background: var(--green); border: none; color: white; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.25s, background 0.25s; }
+  .btn-add:hover { background: #66bb6a; transform: scale(1.15) rotate(90deg); }
+  .features-section { background: rgba(255,255,255,0.025); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 5rem 2rem; }
+  .features-inner { max-width: 1100px; margin: 0 auto; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .feat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.75rem 1.5rem; transition: transform 0.3s; }
+  .feat-card:hover { transform: translateY(-4px); }
+  .feat-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .feat-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .feat-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-size: 1.8rem; font-weight: 900; color: var(--yellow); margin-bottom: 0.5rem; }
+  .footer-logo span { color: #66bb6a; }
+  footer p { color: rgba(255,255,255,0.35); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Snack<span>Zone</span></div>
+  <ul>
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">À propos</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#" class="btn-nav">Commander</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="float-item fi-1">🌮</div>
+  <div class="float-item fi-2">🍕</div>
+  <div class="float-item fi-3">🥤</div>
+  <div class="float-item fi-4">🌯</div>
+  <div class="float-item fi-5">🍋</div>
+  <div class="float-item fi-6">🍊</div>
+  <div class="hero-badge">🔥 Ouvert maintenant — Livraison rapide</div>
+  <h1>Le meilleur <span class="green">Tacos</span>,<br><span class="yellow">Pizza</span> &amp; <span class="red">Jus</span><br>de la ville</h1>
+  <p>Des saveurs authentiques, des ingrédients frais, et des jus 100% naturels. Commandez en ligne et recevez votre repas en 30 minutes.</p>
+  <div class="hero-buttons">
+    <button class="btn-primary" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Voir le menu</button>
+    <button class="btn-secondary">Nos offres du jour</button>
+  </div>
+</section>
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Commandes / jour</div></div>
+  <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Note clients</div></div>
+  <div class="stat-item"><div class="stat-num">30min</div><div class="stat-label">Livraison</div></div>
+  <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Ingrédients frais</div></div>
+</div>
+<div class="section">
+  <div class="section-tag">Notre sélection</div>
+  <h2 class="section-title">Le menu du snack</h2>
+  <p class="section-sub">Tacos, pizzas et jus frais — tout fait maison avec amour</p>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('all', this)">Tout</button>
+    <button class="tab-btn" onclick="filterMenu('tacos', this)">🌮 Tacos</button>
+    <button class="tab-btn" onclick="filterMenu('pizza', this)">🍕 Pizza</button>
+    <button class="tab-btn" onclick="filterMenu('jus', this)">🥤 Jus</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card card-green" data-cat="tacos">
+      <span class="card-emoji">🌮</span>
+      <span class="card-badge badge-hot">🔥 Best-seller</span>
+      <div class="card-title">Tacos Royal</div>
+      <div class="card-desc">Viande grillée, sauce fromagère, légumes frais, frites croustillantes</div>
+      <div class="card-footer"><div class="card-price">35 DH <span>/ pièce</span></div><button class="btn-add">+</button></div>
+    </div>
+    <div class="menu-card card-red" data-cat="tacos">
+      <span class="card-emoji">🌯</span>
+      <span class="card-badge badge-new">✨ Nouveau</span>
+      <div class="card-title">Tacos Spicy</div>
+      <div class="card-desc">Poulet épicé, sauce harissa maison, salade croquante, oignons caramélisés</div>
+      <div class="card-footer"><div class="card-price">38 DH <span>/ pièce</span></div><button class="btn-add">+</button></div>
+    </div>
+    <div class="menu-card card-yellow" data-cat="pizza">
+      <span class="card-emoji">🍕</span>
+      <span class="card-badge badge-hot">🔥 Populaire</span>
+      <div class="card-title">Pizza Fromage</div>
+      <div class="card-desc">Mozzarella fondante, sauce tomate maison, basilic frais, croûte dorée</div>
+      <div class="card-footer"><div class="card-price">55 DH <span>/ entière</span></div><button class="btn-add">+</button></div>
+    </div>
+    <div class="menu-card card-red" data-cat="pizza">
+      <span class="card-emoji">🍕</span>
+      <span class="card-badge badge-new">✨ Nouveau</span>
+      <div class="card-title">Pizza Viande</div>
+      <div class="card-desc">Viande hachée, poivrons colorés, champignons, double fromage, origan</div>
+      <div class="card-footer"><div class="card-price">65 DH <span>/ entière</span></div><button class="btn-add">+</button></div>
+    </div>
+    <div class="menu-card card-green" data-cat="jus">
+      <span class="card-emoji">🍋</span>
+      <span class="card-badge badge-fresh">🌿 100% Frais</span>
+      <div class="card-title">Jus de Citron</div>
+      <div class="card-desc">Citron frais pressé, eau de fleur d'oranger, sucre de canne, glace pilée</div>
+      <div class="card-footer"><div class="card-price">18 DH <span>/ verre</span></div><button class="btn-add">+</button></div>
+    </div>
+    <div class="menu-card card-yellow" data-cat="jus">
+      <span class="card-emoji">🍊</span>
+      <span class="card-badge badge-fresh">🌿 100% Frais</span>
+      <div class="card-title">Jus d'Orange</div>
+      <div class="card-desc">Oranges de saison, vitamines naturelles, sans sucre ajouté, servi frais</div>
+      <div class="card-footer"><div class="card-price">20 DH <span>/ verre</span></div><button class="btn-add">+</button></div>
+    </div>
+  </div>
+</div>
+<div class="features-section">
+  <div class="features-inner">
+    <div class="section-tag">Pourquoi nous choisir</div>
+    <h2 class="section-title">Qualité &amp; rapidité</h2>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon">🥬</div><div class="feat-title">Ingrédients frais</div><div class="feat-desc">Produits sélectionnés chaque matin au marché local pour garantir la fraîcheur.</div></div>
+      <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">Livraison express</div><div class="feat-desc">Votre commande livrée en 30 minutes chrono, chaude et prête à déguster.</div></div>
+      <div class="feat-card"><div class="feat-icon">👨‍🍳</div><div class="feat-title">Recettes maison</div><div class="feat-desc">Sauces, marinades et pâtes préparées sur place par notre chef chaque jour.</div></div>
+      <div class="feat-card"><div class="feat-icon">💚</div><div class="feat-title">Jus 100% naturels</div><div class="feat-desc">Pressés à la commande, sans conservateurs ni colorants. La nature dans votre verre.</div></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">Snack<span>Zone</span></div>
+  <p>Tacos • Pizza • Jus frais — Casablanca, Maroc</p>
+  <p style="margin-top: 0.5rem;">📍 Livraison disponible · 📞 0600 000 000</p>
+</footer>
+<script>
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+  document.querySelectorAll('.btn-add').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.textContent = '✓';
+      this.style.background = '#f9a825';
+      setTimeout(() => { this.textContent = '+'; this.style.background = ''; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
